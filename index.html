@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <span class="logo-text">Art<span class="highlight">Space</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-target="home">Home</a>
+            <a href="#about" class="nav-link" data-target="about">About</a>
+            <a href="#gallery" class="nav-link" data-target="gallery">Gallery</a>
+            <a href="#premium" class="nav-link" data-target="premium"
+                style="color: var(--primary-green); font-weight: 600;">Premium</a>
+            <a href="#profile" class="nav-link" data-target="profile" id="nav-profile-link"
+                style="display: none;">Profile</a>
+        </div>
+        <div class="auth-buttons" id="auth-buttons">
+            <button class="btn btn-outline" id="btn-login">Login</button>
+            <button class="btn btn-primary" id="btn-register">Register</button>
+        </div>
+        <div class="user-menu" id="user-menu" style="display: none;">
+            <div class="notification-wrapper" id="nav-notification">
+                <button class="btn-icon" id="btn-notification" style="position: relative;">
+                    <img src="image/notification.png" alt="Notifications" style="width: 30px; height: 30px;">
+                    <span class="notification-badge" id="notification-badge" style="display: none;">0</span>
+                </button>
+                <div class="notification-dropdown glass-panel" id="notification-dropdown">
+                    <div class="notification-header">
+                        <h3>Notifications</h3>
+                    </div>
+                    <div class="notification-list" id="notification-list">
+                        <!-- Notifications injected here -->
+                    </div>
+                </div>
+            </div>
+            <div class="avatar" id="nav-avatar" style="cursor: pointer;" title="Go to Profile"></div>
+            <button class="btn btn-primary" id="btn-upload" style="margin-right: 10px;">Upload</button>
+            <button class="btn btn-outline" id="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-root">
+        <!-- Views will be injected here by script.js -->
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal glass-panel">
+            <button class="close-btn">&times;</button>
+            <h2>Welcome Back</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="error-msg" id="login-error"></div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 18px; color: var(--text-muted); font-size: 0.95rem;">
+                Don't have an account?
+                <a href="#" id="login-to-register"
+                    style="color: var(--primary-green); font-weight: 600; text-decoration: none; margin-left: 4px;">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="register-modal">
+        <div class="modal glass-panel">
+            <button class="close-btn">&times;</button>
+            <h2>Join the Community</h2>
+            <form id="register-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="reg-firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="reg-lastname" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" required>
+                    <small class="hint">Min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 symbol</small>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="reg-password-confirm" required>
+                </div>
+                <div class="error-msg" id="reg-error"></div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Detail Modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal detail-modal glass-panel">
+            <button class="close-btn">&times;</button>
+            <div class="detail-content">
+                <div class="detail-image-container">
+                    <img id="detail-img" src="" alt="Art detail">
+                </div>
+                <div class="detail-info">
+                    <div class="detail-header">
+                        <div class="author-info" style="display:flex; align-items:center;">
+                            <div style="display:flex; align-items:center; cursor:pointer;" id="detail-author-link">
+                                <div class="avatar" id="detail-author-avatar" style="margin-right:8px;"></div>
+                                <span id="detail-author-name">Author Name</span>
+                            </div>
+                            <button class="btn btn-primary" id="btn-follow" style="padding: 4px 12px; font-size: 0.8rem; margin-left: 15px; border-radius: 20px;">Follow</button>
+                        </div>
+                        <button class="btn-icon like-btn" id="detail-like-btn">❤️</button>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h2 id="detail-title" style="margin-bottom: 15px; margin-top: 5px;">Artwork Title</h2>
+                        <span id="detail-category" style="display: inline-block; padding: 4px 10px; background: rgba(255,255,255,0.1); border-radius: 12px; font-size: 0.8rem; margin-bottom: 10px; text-transform: capitalize;"></span>
+                        <p id="detail-description" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;"></p>
+                    </div>
+                    <div class="detail-actions" id="detail-action-container">
+                        <!-- Buy or Download button injected here -->
+                    </div>
+
+                    <div class="related-art-section">
+                        <h3>Related Art</h3>
+                        <div class="related-grid" id="related-grid">
+                            <!-- Related images injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal glass-panel checkout-modal" style="max-width: 450px;">
+            <button class="close-btn">&times;</button>
+            <h2>Checkout</h2>
+            <div class="checkout-item">
+                <img id="checkout-img" src="" alt="Item to buy">
+                <div>
+                    <h4>Premium Artwork</h4>
+                    <p class="price" id="checkout-price">৳150</p>
+                </div>
+            </div>
+            <form id="payment-form" novalidate>
+                <div class="form-group">
+                    <label>Select a Frame (Optional)</label>
+                    <div class="payment-methods-grid" style="grid-template-columns: repeat(auto-fit, minmax(65px, 1fr)); gap: 8px; margin-bottom: 20px;">
+                        <label class="payment-method-box">
+                            <input type="radio" name="frame-method" value="none" checked class="frame-method-radio">
+                            <div class="payment-box-content" style="padding: 10px;">
+                                <div style="width: 40px; height: 40px; border: 2px dashed var(--glass-border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text-muted);">None</div>
+                                <span style="font-size: 0.8rem;">No Frame</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="frame-method" value="frame1" class="frame-method-radio">
+                            <div class="payment-box-content" style="padding: 10px;">
+                                <img src="image/frame1.jpg" alt="Frame 1" style="object-fit: cover; border-radius: 4px;">
+                                <span style="font-size: 0.8rem;">Modern</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="frame-method" value="frame2" class="frame-method-radio">
+                            <div class="payment-box-content" style="padding: 10px;">
+                                <img src="image/frame2.jpg" alt="Frame 2" style="object-fit: cover; border-radius: 4px;">
+                                <span style="font-size: 0.8rem;">Classic</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="frame-method" value="frame3" class="frame-method-radio">
+                            <div class="payment-box-content" style="padding: 10px;">
+                                <img src="image/frame3.jpg" alt="Frame 3" style="object-fit: cover; border-radius: 4px;">
+                                <span style="font-size: 0.8rem;">Vintage</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="frame-method" value="frame4" class="frame-method-radio">
+                            <div class="payment-box-content" style="padding: 10px;">
+                                <img src="image/frame4.jpg" alt="Frame 4" style="object-fit: cover; border-radius: 4px;">
+                                <span style="font-size: 0.8rem;">Minimal</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-methods-grid">
+                        <label class="payment-method-box">
+                            <input type="radio" name="payment-method" value="card" checked class="payment-method-radio">
+                            <div class="payment-box-content">
+                                <img src="image/Card.png" alt="Card Payment">
+                                <span>Card</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="payment-method" value="bikash" class="payment-method-radio">
+                            <div class="payment-box-content">
+                                <img src="image/Bkash.png" alt="Bkash Payment">
+                                <span>Bkash</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="payment-method" value="rocket" class="payment-method-radio">
+                            <div class="payment-box-content">
+                                <img src="image/Rocket.png" alt="Rocket Payment">
+                                <span>Rocket</span>
+                            </div>
+                        </label>
+                        <label class="payment-method-box">
+                            <input type="radio" name="payment-method" value="nagad" class="payment-method-radio">
+                            <div class="payment-box-content">
+                                <img src="image/Nagad.png" alt="Nagad Payment">
+                                <span>Nagad</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Card Payment Method -->
+                <div id="card-method" class="payment-method-form">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" class="card-input" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="card-input" placeholder="XXXX XXXX XXXX XXXX"
+                            pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}" title="16 digit card number" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" class="card-input" placeholder="MM/YY"
+                                pattern="(0[1-9]|1[0-2])\/([0-9]{2})" title="MM/YY format" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVC</label>
+                            <input type="text" class="card-input" placeholder="123" pattern="\d{3,4}"
+                                title="3 or 4 digit CVC" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bikash Payment Method -->
+                <div id="bikash-method" class="payment-method-form" style="display: none;">
+                    <div class="form-group">
+                        <label>Bikash Account Number</label>
+                        <input type="text" class="bikash-input" placeholder="01xxxxxxxxx (11 digits)" pattern="\d{11}"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>PIN</label>
+                        <input type="password" class="bikash-input" placeholder="Enter your Bikash PIN"
+                            pattern="\d{4,6}" required>
+                    </div>
+                </div>
+
+                <!-- Rocket Payment Method -->
+                <div id="rocket-method" class="payment-method-form" style="display: none;">
+                    <div class="form-group">
+                        <label>Rocket Account Number</label>
+                        <input type="text" class="rocket-input" placeholder="01xxxxxxxxx (11 digits)" pattern="\d{11}"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>PIN</label>
+                        <input type="password" class="rocket-input" placeholder="Enter your Rocket PIN"
+                            pattern="\d{4,6}" required>
+                    </div>
+                </div>
+
+                <!-- Nagad Payment Method -->
+                <div id="nagad-method" class="payment-method-form" style="display: none;">
+                    <div class="form-group">
+                        <label>Nagad Account Number</label>
+                        <input type="text" class="nagad-input" placeholder="01xxxxxxxxx (11 digits)" pattern="\d{11}"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>PIN</label>
+                        <input type="password" class="nagad-input" placeholder="Enter your Nagad PIN" pattern="\d{4,6}"
+                            required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="confirm-purchase-btn">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="upload-modal">
+        <div class="modal glass-panel">
+            <button class="close-btn">&times;</button>
+            <h2>Upload Art</h2>
+            <form id="upload-form">
+                <div class="form-group">
+                    <label>Select Image File</label>
+                    <input type="file" id="upload-file" accept="image/*" required>
+                    <small class="hint">JPG, PNG, GIF, WebP (Max 5MB)</small>
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="upload-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="upload-description" rows="3" placeholder="Optional details about your art..."
+                        style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--text-main); outline: none; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="upload-category" style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(20,20,20,0.9); border: 1px solid var(--glass-border); color: var(--text-main); outline: none; font-family: inherit; appearance: none;">
+                        <option value="other">Select a Category</option>
+                        <option value="sketch">Sketch</option>
+                        <option value="paint">Paint Art</option>
+                        <option value="3d">3D Art</option>
+                        <option value="texture">Texture</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Availability</label>
+                    <div style="display: flex; gap: 20px; margin-top: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="radio" name="availability" value="free" checked>
+                            <span>Free</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="radio" name="availability" value="premium">
+                            <span>Premium</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="price-group" style="display: none;">
+                    <label>Price (৳)</label>
+                    <input type="number" id="upload-price" placeholder="Enter price in BDT" min="1" step="1">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Upload to Gallery</button>
+                <div class="error-msg" id="upload-error"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="edit-profile-modal">
+        <div class="modal glass-panel">
+            <button class="close-btn">&times;</button>
+            <h2>Edit Profile</h2>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label>Username / Name</label>
+                    <input type="text" id="edit-username" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="edit-email" placeholder="Optional">
+                </div>
+                <div class="form-group">
+                    <label>Profile Photo URL</label>
+                    <input type="url" id="edit-avatar" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="edit-bio" rows="3"
+                        style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: var(--text-main); outline: none; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Art<span class="highlight">Space</span></div>
+            <p>Creating and sharing beautiful digital art with the world.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ArtSpace. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=2.8"></script>
+</body>
+
+</html>
